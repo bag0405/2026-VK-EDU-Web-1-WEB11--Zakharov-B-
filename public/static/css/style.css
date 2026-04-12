@@ -1,0 +1,484 @@
+/* ===== СБРОС ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    color: #1a0dab;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* ===== ШАПКА (HEADER) ===== */
+
+.header {
+    background: #fff;
+    border-bottom: 1px solid #ccc;
+    padding: 10px 20px;
+}
+
+.header__inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    flex-shrink: 0;
+}
+.logo:hover {
+    text-decoration: none;
+}
+
+.search {
+    flex: 1;
+    max-width: 350px;
+}
+
+.search input {
+    width: 100%;
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.btn-ask {
+    display: inline-block;
+    padding: 6px 20px;
+    background: #4caf50;
+    color: #fff;
+    border: 1px solid #3d8b40;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+.btn-ask:hover {
+    background: #43a047;
+    color: #fff;
+    text-decoration: none;
+}
+
+.btn-login,
+.btn-signup {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 13px;
+    color: #333;
+}
+.btn-login:hover,
+.btn-signup:hover {
+    background: #f0f0f0;
+    text-decoration: none;
+}
+
+.user-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    background: #ddd;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #666;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.user-info__name {
+    font-weight: bold;
+    font-size: 13px;
+    display: block;
+}
+
+.user-info__links {
+    font-size: 12px;
+}
+.user-info__links a {
+    color: #1a0dab;
+    margin-right: 8px;
+}
+
+
+/* ===== ОСНОВНОЙ МАКЕТ ===== */
+
+.page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    gap: 30px;
+    flex: 1;
+    width: 100%;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+}
+
+
+/* ===== ПОДВАЛ (FOOTER) ===== */
+
+.footer {
+    background: #333;
+    color: #aaa;
+    padding: 15px 20px;
+    font-size: 12px;
+    margin-top: auto;
+}
+
+.footer__inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer a {
+    color: #ccc;
+}
+.footer a:hover {
+    color: #fff;
+}
+
+
+/* ===== ЗАГОЛОВОК СЕКЦИИ ===== */
+
+.section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.section-header h1 {
+    font-size: 22px;
+}
+
+.link-hot {
+    font-size: 13px;
+    color: #666;
+}
+
+
+/* ===== КАРТОЧКА ВОПРОСА ===== */
+
+.question-card {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    margin-bottom: 10px;
+}
+
+.card-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.card-avatar {
+    width: 50px;
+    height: 50px;
+    background: #ddd;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #999;
+    font-weight: bold;
+}
+
+.card-body h2 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+.card-body h2 a {
+    color: #1a0dab;
+}
+
+.card-excerpt {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.card-meta {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.answer-count {
+    color: #1a0dab;
+}
+
+.tags-label {
+    color: #999;
+}
+
+.question-time {
+    font-size: 12px;
+    color: #999;
+    margin-left: auto;
+}
+
+
+/* ===== ВИДЖЕТ ЛАЙКОВ ===== */
+
+.vote-box {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    padding: 3px 6px;
+}
+
+.vote-up,
+.vote-down {
+    background: none;
+    border: none;
+    font-size: 10px;
+    color: #999;
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+.vote-up:hover {
+    color: #4caf50;
+}
+.vote-down:hover {
+    color: #d32f2f;
+}
+
+/* Состояние: лайк нажат */
+.vote-up--active {
+    color: #4caf50;
+    background: #e6f4ea;
+}
+
+/* Состояние: дизлайк нажат */
+.vote-down--active {
+    color: #d32f2f;
+    background: #fce8e6;
+}
+
+.vote-count {
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 20px;
+    text-align: center;
+}
+
+
+/* ===== ТЕГИ ===== */
+
+.tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #e8e8e8;
+    color: #555;
+    border-radius: 3px;
+    font-size: 12px;
+}
+.tag:hover {
+    background: #ddd;
+    color: #333;
+    text-decoration: none;
+}
+
+.tag--big {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tag--accent {
+    background: #4caf50;
+    color: #fff;
+}
+.tag--accent:hover {
+    background: #43a047;
+    color: #fff;
+}
+
+
+/* ===== ПАГИНАЦИЯ ===== */
+
+.pagination {
+    display: flex;
+    gap: 5px;
+    margin-top: 20px;
+}
+
+.pagination__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    border: 1px solid #ccc;
+    color: #333;
+    font-size: 14px;
+    border-radius: 3px;
+}
+.pagination__item:hover {
+    background: #f0f0f0;
+    text-decoration: none;
+}
+.pagination__item.active {
+    background: #333;
+    color: #fff;
+    border-color: #333;
+}
+
+.pagination__dots {
+    display: flex;
+    align-items: center;
+    padding: 0 5px;
+    color: #999;
+}
+
+
+/* ===== САЙДБАР ===== */
+
+.sidebar-block {
+    margin-bottom: 20px;
+}
+
+.sidebar-block h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.popular-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.members-list li {
+    padding: 4px 0;
+}
+.members-list a {
+    color: #1a0dab;
+    font-size: 14px;
+}
+
+
+/* ===== АДАПТИВ ===== */
+
+@media (max-width: 768px) {
+    .page {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .header__inner {
+        flex-wrap: wrap;
+    }
+
+    .search {
+        max-width: 100%;
+        order: 5;
+        width: 100%;
+    }
+
+    .user-info__name,
+    .user-info__links {
+        display: none;
+    }
+}
+
+@media (max-width: 375px) {
+    .header__inner {
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .btn-ask {
+        padding: 5px 12px;
+        font-size: 12px;
+    }
+
+    .question-card {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .card-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .question-time {
+        margin-left: 0;
+        width: 100%;
+    }
+}

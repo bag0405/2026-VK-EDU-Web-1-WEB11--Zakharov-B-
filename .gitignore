@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+*.egg-info/
+dist/
+build/
+venv/
+env/
+.env
+
+# Node
+node_modules/
+
+# Dependencies & build artifacts
+*.map
