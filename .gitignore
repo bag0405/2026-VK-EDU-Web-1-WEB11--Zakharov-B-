@@ -6,23 +6,25 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
-*.swo
 *~
 
 # Python
 __pycache__/
 *.py[cod]
-*.sqlite3
-*.log
 *.egg-info/
 dist/
 build/
+
+# Django
+db.sqlite3
+*.sqlite3
+media/
+staticfiles/
+
+# Env
 venv/
-env/
+.venv/
 .env
 
 # Node
 node_modules/
-
-# Dependencies & build artifacts
-*.map

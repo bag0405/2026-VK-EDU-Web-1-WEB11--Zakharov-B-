@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ question.title }} - AskPupkin{% endblock %}
+
+{% block content %}
+<!-- Question -->
+<div class="question-card mb-4">
+    <div class="d-flex gap-3">
+        <div class="d-flex flex-column align-items-center gap-2 flex-shrink-0">
+            <div class="avatar avatar--lg">{{ question.author|truncatechars:2 }}</div>
+            <div class="vote-widget">
+                <button class="vote-widget__btn" title="Like">&#9650;</button>
+                <span class="vote-widget__count">{{ question.likes }}</span>
+                <button class="vote-widget__btn" title="Dislike">&#9660;</button>
+            </div>
+        </div>
+        <div class="flex-grow-1">
+            <h1 class="h5 mb-2">{{ question.title }}</h1>
+            <p class="mb-3">{{ question.text }}</p>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                {% for tag in question.tags %}
+                    <a href="{% url 'tag' tag.name %}" class="tag">{{ tag.name }}</a>
+                {% endfor %}
+                <span class="question-card__time ms-auto">{{ question.created }} by {{ question.author }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Answers -->
+<h2 class="h6 mb-3">{{ question.answers_count }} Answers</h2>
+
+{% for answer in answers %}
+<div class="answer-card {% if answer.is_correct %}answer-card--correct{% endif %}">
+    <div class="d-flex gap-3">
+        <div class="d-flex flex-column align-items-center gap-2 flex-shrink-0">
+            <div class="avatar avatar--lg">{{ answer.author|truncatechars:2 }}</div>
+            <div class="vote-widget">
+                <button class="vote-widget__btn" title="Like">&#9650;</button>
+                <span class="vote-widget__count">{{ answer.likes }}</span>
+                <button class="vote-widget__btn" title="Dislike">&#9660;</button>
+            </div>
+        </div>
+        <div class="flex-grow-1">
+            <p class="mb-3">{{ answer.text }}</p>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                {% if answer.is_correct %}
+                    <span class="correct-answer-btn correct-answer-btn--active">&#10003; Correct answer</span>
+                {% else %}
+                    <button class="correct-answer-btn">&#10003; Mark as correct</button>
+                {% endif %}
+                <span class="question-card__time ms-auto">{{ answer.created }} by {{ answer.author }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% include 'includes/pagination.html' %}
+
+<!-- Answer form -->
+<h3 class="h6 mb-3 mt-4">Your Answer</h3>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <textarea class="form-control" rows="5" name="text" placeholder="Write your answer here..."></textarea>
+    </div>
+    <button type="submit" class="btn btn-sm btn-ask">Submit Answer</button>
+</form>
+{% endblock %}

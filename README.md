@@ -1,38 +1,32 @@
 # AskPupkin — Q&A Service
 
-Статическая верстка сайта вопросов и ответов.
+## ДЗ1: Статическая вёрстка
 
-## Как открыть
+Файлы в папке `public/`. Открыть `public/index.html` в браузере.
 
-1. Открыть файл `public/index.html` в браузере.
-2. Либо запустить через любой локальный сервер, например:
-   ```
-   cd public
-   python3 -m http.server 8000
-   ```
-   и перейти на `http://localhost:8000`
+## ДЗ2: Django
 
-## Страницы
+### Страницы
 
-| Файл | Описание |
-|------|----------|
-| `public/base.html` | Базовый шаблон (layout) |
-| `public/index.html` | Главная — список вопросов |
-| `public/question.html` | Страница одного вопроса с ответами |
+| URL | Описание |
+|-----|----------|
+| `/` | Главная — список новых вопросов |
+| `/hot/` | Список популярных вопросов |
+| `/tag/<tag_name>/` | Вопросы по тегу |
+| `/question/<id>/` | Страница одного вопроса |
+| `/ask/` | Форма создания вопроса |
+| `/login/` | Форма входа |
+| `/signup/` | Форма регистрации |
+| `/profile/` | Редактирование профиля |
 
-## Структура проекта
+### Запуск
 
+```bash
+python3 -m venv venv
+source venv/bin/activate       # Linux/Mac
+# venv\Scripts\activate        # Windows
+pip install -r requirements.txt
+python manage.py runserver
 ```
-public/
-├── base.html
-├── index.html
-├── question.html
-└── static/
-    ├── css/
-    │   ├── bootstrap.min.css
-    │   └── style.css
-    ├── js/
-    │   └── bootstrap.bundle.min.js
-    └── img/
-        └── favicon.svg
-```
+
+Перейти на http://localhost:8000

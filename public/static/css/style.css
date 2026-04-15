@@ -10,7 +10,7 @@ body {
     font-size: 14px;
     line-height: 1.5;
     color: #333;
-    background: #fff;
+    background: #f5f5f5;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -42,51 +42,33 @@ button {
 
 .header {
     background: #fff;
-    border-bottom: 1px solid #ccc;
-    padding: 10px 20px;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
 }
 
-.header__inner {
-    max-width: 960px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.logo {
+.header .logo {
     font-size: 22px;
     font-weight: bold;
     color: #333;
     flex-shrink: 0;
 }
-.logo:hover {
+.header .logo:hover {
     text-decoration: none;
 }
 
-.search {
-    flex: 1;
+.header .search-input {
     max-width: 350px;
-}
-
-.search input {
-    width: 100%;
-    padding: 6px 12px;
-    border: 1px solid #ccc;
-    border-radius: 3px;
-    font-size: 14px;
-    font-family: inherit;
 }
 
 .btn-ask {
     display: inline-block;
-    padding: 6px 20px;
     background: #4caf50;
     color: #fff;
     border: 1px solid #3d8b40;
-    border-radius: 3px;
-    font-size: 14px;
     font-weight: bold;
+    padding: 6px 20px;
+    border-radius: 4px;
+    font-size: 14px;
     flex-shrink: 0;
 }
 .btn-ask:hover {
@@ -100,7 +82,7 @@ button {
     display: inline-block;
     padding: 6px 14px;
     border: 1px solid #ccc;
-    border-radius: 3px;
+    border-radius: 4px;
     font-size: 13px;
     color: #333;
 }
@@ -108,14 +90,6 @@ button {
 .btn-signup:hover {
     background: #f0f0f0;
     text-decoration: none;
-}
-
-.user-nav {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-left: auto;
-    flex-shrink: 0;
 }
 
 .avatar {
@@ -130,6 +104,12 @@ button {
     color: #666;
     font-weight: bold;
     flex-shrink: 0;
+}
+
+.avatar--lg {
+    width: 50px;
+    height: 50px;
+    font-size: 13px;
 }
 
 .user-info__name {
@@ -147,192 +127,53 @@ button {
 }
 
 
-/* ===== ОСНОВНОЙ МАКЕТ ===== */
-
-.page {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 20px;
-    display: flex;
-    gap: 30px;
-    flex: 1;
-    width: 100%;
-}
-
-.content {
-    flex: 1;
-    min-width: 0;
-}
-
-.sidebar {
-    width: 250px;
-    flex-shrink: 0;
-}
-
-
 /* ===== ПОДВАЛ (FOOTER) ===== */
 
 .footer {
     background: #333;
     color: #aaa;
-    padding: 15px 20px;
+    padding: 15px 0;
     font-size: 12px;
     margin-top: auto;
 }
-
-.footer__inner {
-    max-width: 960px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
 .footer a {
     color: #ccc;
+    margin: 0 5px;
 }
 .footer a:hover {
     color: #fff;
 }
 
 
-/* ===== ЗАГОЛОВОК СЕКЦИИ ===== */
-
-.section-header {
-    display: flex;
-    align-items: baseline;
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-.section-header h1 {
-    font-size: 22px;
-}
-
-.link-hot {
-    font-size: 13px;
-    color: #666;
-}
-
-
 /* ===== КАРТОЧКА ВОПРОСА ===== */
 
 .question-card {
-    display: flex;
-    gap: 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
     padding: 15px;
-    border: 1px solid #ccc;
-    border-radius: 3px;
     margin-bottom: 10px;
 }
 
-.card-left {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-}
-
-.card-avatar {
-    width: 50px;
-    height: 50px;
-    background: #ddd;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    color: #999;
-    font-weight: bold;
-}
-
-.card-body h2 {
+.question-card__title {
     font-size: 16px;
+    font-weight: bold;
     margin-bottom: 4px;
 }
-.card-body h2 a {
+.question-card__title a {
     color: #1a0dab;
 }
 
-.card-excerpt {
+.question-card__excerpt {
     font-size: 13px;
     color: #666;
     margin-bottom: 8px;
 }
 
-.card-meta {
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.answer-count {
-    color: #1a0dab;
-}
-
-.tags-label {
-    color: #999;
-}
-
-.question-time {
+.question-card__time {
     font-size: 12px;
     color: #999;
-    margin-left: auto;
 }
-
-
-/* ===== ВИДЖЕТ ЛАЙКОВ ===== */
-
-.vote-box {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    border: 1px solid #ccc;
-    border-radius: 3px;
-    padding: 3px 6px;
-}
-
-.vote-up,
-.vote-down {
-    background: none;
-    border: none;
-    font-size: 10px;
-    color: #999;
-    padding: 2px 4px;
-    border-radius: 2px;
-}
-.vote-up:hover {
-    color: #4caf50;
-}
-.vote-down:hover {
-    color: #d32f2f;
-}
-
-/* Состояние: лайк нажат */
-.vote-up--active {
-    color: #4caf50;
-    background: #e6f4ea;
-}
-
-/* Состояние: дизлайк нажат */
-.vote-down--active {
-    color: #d32f2f;
-    background: #fce8e6;
-}
-
-.vote-count {
-    font-weight: bold;
-    font-size: 14px;
-    min-width: 20px;
-    text-align: center;
-}
-
-
-/* ===== ТЕГИ ===== */
 
 .tag {
     display: inline-block;
@@ -363,122 +204,162 @@ button {
 }
 
 
-/* ===== ПАГИНАЦИЯ ===== */
+/* ===== ВИДЖЕТ ЛАЙКОВ ===== */
 
-.pagination {
+.vote-widget {
     display: flex;
-    gap: 5px;
-    margin-top: 20px;
+    align-items: center;
+    gap: 4px;
 }
 
-.pagination__item {
+.vote-widget__btn {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    width: 28px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 32px;
-    height: 32px;
-    border: 1px solid #ccc;
+    cursor: pointer;
+    font-size: 10px;
+    color: #999;
+    padding: 0;
+}
+.vote-widget__btn:hover {
+    border-color: #999;
     color: #333;
-    font-size: 14px;
-    border-radius: 3px;
-}
-.pagination__item:hover {
-    background: #f0f0f0;
-    text-decoration: none;
-}
-.pagination__item.active {
-    background: #333;
-    color: #fff;
-    border-color: #333;
 }
 
-.pagination__dots {
-    display: flex;
-    align-items: center;
-    padding: 0 5px;
+/* Состояние: лайк нажат */
+.vote-widget__btn--active-up {
+    background: #e6f4ea;
+    border-color: #4caf50;
+    color: #4caf50;
+}
+
+/* Состояние: дизлайк нажат */
+.vote-widget__btn--active-down {
+    background: #fce8e6;
+    border-color: #d32f2f;
+    color: #d32f2f;
+}
+
+.vote-widget__count {
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 20px;
+    text-align: center;
+}
+
+
+/* ===== ВИДЖЕТ ПРАВИЛЬНОГО ОТВЕТА ===== */
+
+.correct-answer-btn {
+    border: 1px solid #ddd;
+    background: none;
+    border-radius: 3px;
+    padding: 4px 10px;
+    font-size: 12px;
     color: #999;
+    cursor: pointer;
+}
+.correct-answer-btn:hover {
+    border-color: #4caf50;
+    color: #4caf50;
+}
+.correct-answer-btn--active {
+    background: #4caf50;
+    border-color: #4caf50;
+    color: #fff;
+}
+
+
+/* ===== ОТВЕТ ===== */
+
+.answer-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.answer-card--correct {
+    border-color: #4caf50;
+    background: #f9fff9;
+}
+
+
+/* ===== ПАГИНАЦИЯ ===== */
+
+.pagination .page-link {
+    color: #333;
+    font-size: 14px;
+}
+.pagination .page-item.active .page-link {
+    background: #333;
+    border-color: #333;
+    color: #fff;
 }
 
 
 /* ===== САЙДБАР ===== */
 
 .sidebar-block {
-    margin-bottom: 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 15px;
 }
 
-.sidebar-block h3 {
-    font-size: 18px;
+.sidebar-block__title {
+    font-size: 16px;
+    font-weight: bold;
     margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
 }
 
-.popular-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+.popular-tags .tag {
+    margin: 0 4px 6px 0;
 }
 
 .members-list li {
     padding: 4px 0;
 }
-.members-list a {
-    color: #1a0dab;
+.members-list li a {
     font-size: 14px;
+}
+
+
+/* ===== ФОРМА ОТВЕТА ===== */
+
+.answer-form textarea {
+    resize: vertical;
+    min-height: 100px;
 }
 
 
 /* ===== АДАПТИВ ===== */
 
-@media (max-width: 768px) {
-    .page {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-    }
-
-    .header__inner {
-        flex-wrap: wrap;
-    }
-
-    .search {
+@media (max-width: 767px) {
+    .header .search-input {
         max-width: 100%;
-        order: 5;
-        width: 100%;
     }
 
     .user-info__name,
     .user-info__links {
         display: none;
     }
-}
 
-@media (max-width: 375px) {
-    .header__inner {
-        gap: 8px;
+    .question-card .d-flex {
+        flex-wrap: wrap;
     }
 
-    .logo {
-        font-size: 18px;
-    }
-
-    .btn-ask {
-        padding: 5px 12px;
-        font-size: 12px;
-    }
-
-    .question-card {
-        padding: 10px;
-        gap: 10px;
-    }
-
-    .card-avatar {
+    .avatar--lg {
         width: 40px;
         height: 40px;
-    }
-
-    .question-time {
-        margin-left: 0;
-        width: 100%;
     }
 }
