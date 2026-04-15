@@ -1,0 +1,16 @@
+<div class="sidebar-block">
+    <div class="sidebar-block__title">Popular Tags</div>
+    <div class="popular-tags">
+        {% for tag in popular_tags %}
+            <a href="{% url 'tag' tag %}" class="tag">{{ tag }}</a>
+        {% endfor %}
+    </div>
+</div>
+<div class="sidebar-block">
+    <div class="sidebar-block__title">Best Members</div>
+    <ul class="members-list list-unstyled mb-0">
+        {% for member in best_members %}
+            <li><a href="#">{{ member }}</a></li>
+        {% endfor %}
+    </ul>
+</div>

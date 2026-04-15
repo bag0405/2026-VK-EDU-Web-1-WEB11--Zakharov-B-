@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Tag: {{ tag_name }} - AskPupkin{% endblock %}
+
+{% block content %}
+<h1 class="h4 mb-3">Tag: {{ tag_name }}</h1>
+
+{% for q in questions %}
+    {% include 'includes/question_card.html' %}
+{% empty %}
+    <p class="text-muted">No questions with this tag.</p>
+{% endfor %}
+
+{% include 'includes/pagination.html' %}
+{% endblock %}
