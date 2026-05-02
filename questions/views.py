@@ -1,88 +1,50 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
+from .models import Question, Tag
 from .utils import paginate
 
-QUESTIONS = []
-for i in range(1, 31):
-    QUESTIONS.append({
-        'id': i,
-        'title': f'Question title #{i}',
-        'text': f'This is the text of question #{i}. It contains some details about the problem.',
-        'answers_count': i % 7,
-        'likes': i * 2 - 5,
-        'tags': [{'name': 'python'}, {'name': 'django'}] if i % 2 == 0 else [{'name': 'mysql'}, {'name': 'perl'}],
-        'author': f'User{i % 5}',
-        'created': f'{i} hours ago',
-    })
-
-ANSWERS = []
-for i in range(1, 21):
-    ANSWERS.append({
-        'id': i,
-        'text': f'This is answer #{i}. It provides a solution to the question.',
-        'author': f'User{i % 4}',
-        'likes': i * 3 - 2,
-        'is_correct': i == 1,
-        'created': f'{i * 10} min ago',
-    })
-
-POPULAR_TAGS = ['python', 'django', 'mysql', 'perl', 'TechnoPark', 'Mail.Ru', 'Firefox', 'black-jack']
-BEST_MEMBERS = ['Mr. Freeman', 'Dr. House', 'Bender', 'Queen Victoria', 'V Pupkin']
+POPULAR_TAGS = lambda: Tag.objects.all()[:10]
+BEST_MEMBERS = lambda: ['Mr. Freeman', 'Dr. House', 'Bender', 'Queen Victoria', 'V Pupkin']
 
 
 def index(request):
-    page = paginate(QUESTIONS, request, 5)
+    questions = Question.objects.new()
+    page = paginate(questions, request, 10)
     return render(request, 'questions/index.html', {
-        'questions': page.object_list,
-        'page': page,
-        'popular_tags': POPULAR_TAGS,
-        'best_members': BEST_MEMBERS,
+        'questions': page.object_list, 'page': page,
+        'popular_tags': POPULAR_TAGS(), 'best_members': BEST_MEMBERS(),
     })
 
 
 def hot(request):
-    hot_questions = sorted(QUESTIONS, key=lambda q: q['likes'], reverse=True)
-    page = paginate(hot_questions, request, 5)
+    questions = Question.objects.hot()
+    page = paginate(questions, request, 10)
     return render(request, 'questions/hot.html', {
-        'questions': page.object_list,
-        'page': page,
-        'popular_tags': POPULAR_TAGS,
-        'best_members': BEST_MEMBERS,
+        'questions': page.object_list, 'page': page,
+        'popular_tags': POPULAR_TAGS(), 'best_members': BEST_MEMBERS(),
     })
 
 
 def tag(request, tag_name):
-    tagged = [q for q in QUESTIONS if any(t['name'] == tag_name for t in q['tags'])]
-    page = paginate(tagged, request, 5)
+    get_object_or_404(Tag, name=tag_name)
+    questions = Question.objects.by_tag(tag_name)
+    page = paginate(questions, request, 10)
     return render(request, 'questions/tag.html', {
-        'questions': page.object_list,
-        'page': page,
-        'tag_name': tag_name,
-        'popular_tags': POPULAR_TAGS,
-        'best_members': BEST_MEMBERS,
+        'questions': page.object_list, 'page': page, 'tag_name': tag_name,
+        'popular_tags': POPULAR_TAGS(), 'best_members': BEST_MEMBERS(),
     })
 
 
 def question(request, question_id):
-    q = None
-    for item in QUESTIONS:
-        if item['id'] == question_id:
-            q = item
-            break
-    if q is None:
-        q = QUESTIONS[0]
-
-    page = paginate(ANSWERS, request, 5)
+    q = get_object_or_404(Question.objects.select_related('author', 'author__profile').prefetch_related('tags'), pk=question_id)
+    answers = q.answers.select_related('author', 'author__profile').order_by('-is_correct', '-likes_count')
+    page = paginate(answers, request, 10)
     return render(request, 'questions/question.html', {
-        'question': q,
-        'answers': page.object_list,
-        'page': page,
-        'popular_tags': POPULAR_TAGS,
-        'best_members': BEST_MEMBERS,
+        'question': q, 'answers': page.object_list, 'page': page,
+        'popular_tags': POPULAR_TAGS(), 'best_members': BEST_MEMBERS(),
     })
 
 
 def ask(request):
     return render(request, 'questions/ask.html', {
-        'popular_tags': POPULAR_TAGS,
-        'best_members': BEST_MEMBERS,
+        'popular_tags': POPULAR_TAGS(), 'best_members': BEST_MEMBERS(),
     })

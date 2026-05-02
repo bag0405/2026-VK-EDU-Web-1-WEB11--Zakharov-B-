@@ -1,16 +1,10 @@
 {% extends 'base.html' %}
-
 {% block title %}New Questions - AskPupkin{% endblock %}
-
 {% block content %}
 <div class="d-flex align-items-baseline gap-3 mb-3">
     <h1 class="h4 mb-0">New Questions</h1>
     <a href="{% url 'hot' %}" class="text-muted" style="font-size:13px;">Hot Questions</a>
 </div>
-
-{% for q in questions %}
-    {% include 'includes/question_card.html' %}
-{% endfor %}
-
+{% for q in questions %}{% include 'includes/question_card.html' %}{% empty %}<p class="text-muted">Пока нет ни одного вопроса.</p>{% endfor %}
 {% include 'includes/pagination.html' %}
 {% endblock %}
