@@ -2,10 +2,31 @@
 {% block title %}Ask - AskPupkin{% endblock %}
 {% block content %}
 <h1 class="h4 mb-3">Ask a Question</h1>
-<form method="post">{% csrf_token %}
-    <div class="mb-3"><label class="form-label">Title</label><input type="text" class="form-control" name="title" maxlength="255"><div class="form-text">Max 255 characters.</div></div>
-    <div class="mb-3"><label class="form-label">Description</label><textarea class="form-control" name="text" rows="6"></textarea></div>
-    <div class="mb-3"><label class="form-label">Tags</label><input type="text" class="form-control" name="tags"><div class="form-text">Comma separated, max 5.</div></div>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label">{{ form.title.label }}</label>
+        {{ form.title }}
+        {% if form.title.errors %}
+            <div class="invalid-feedback d-block">{{ form.title.errors|join:", " }}</div>
+        {% endif %}
+        <div class="form-text">Max 255 characters.</div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">{{ form.text.label }}</label>
+        {{ form.text }}
+        {% if form.text.errors %}
+            <div class="invalid-feedback d-block">{{ form.text.errors|join:", " }}</div>
+        {% endif %}
+    </div>
+    <div class="mb-3">
+        <label class="form-label">{{ form.tags.label }}</label>
+        {{ form.tags }}
+        {% if form.tags.errors %}
+            <div class="invalid-feedback d-block">{{ form.tags.errors|join:", " }}</div>
+        {% endif %}
+        <div class="form-text">{{ form.tags.help_text }}</div>
+    </div>
     <button type="submit" class="btn btn-ask">Ask</button>
 </form>
 {% endblock %}

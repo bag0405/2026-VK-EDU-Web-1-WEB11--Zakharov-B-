@@ -2,10 +2,18 @@
 {% block title %}Profile - AskPupkin{% endblock %}
 {% block content %}
 <h1 class="h4 mb-3">Edit Profile</h1>
-<form method="post">{% csrf_token %}
-    <div class="mb-3 text-center"><div class="avatar avatar--lg mx-auto mb-2" style="width:80px;height:80px;font-size:24px;">DP</div><input type="file" class="form-control form-control-sm" style="max-width:300px;margin:0 auto;"></div>
-    <div class="mb-3"><label class="form-label">Username</label><input type="text" class="form-control" name="username" value="Dr. Pepper"></div>
-    <div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" name="email" value="pepper@mail.ru"></div>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label">{{ form.username.label }}</label>
+        {{ form.username }}
+        {% if form.username.errors %}<div class="text-danger small mt-1">{{ form.username.errors|join:", " }}</div>{% endif %}
+    </div>
+    <div class="mb-3">
+        <label class="form-label">{{ form.email.label }}</label>
+        {{ form.email }}
+        {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors|join:", " }}</div>{% endif %}
+    </div>
     <button type="submit" class="btn btn-ask">Save</button>
 </form>
 {% endblock %}

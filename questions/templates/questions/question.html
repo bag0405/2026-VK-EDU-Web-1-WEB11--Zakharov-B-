@@ -6,9 +6,9 @@
         <div class="d-flex flex-column align-items-center gap-2 flex-shrink-0">
             <div class="avatar avatar--lg">{{ question.author.username|truncatechars:2 }}</div>
             <div class="vote-widget">
-                <button class="vote-widget__btn">&#9650;</button>
+                <button class="vote-widget__btn" {% if not user.is_authenticated %}disabled title="Войдите, чтобы проголосовать"{% endif %}>&#9650;</button>
                 <span class="vote-widget__count">{{ question.likes_count }}</span>
-                <button class="vote-widget__btn">&#9660;</button>
+                <button class="vote-widget__btn" {% if not user.is_authenticated %}disabled title="Войдите, чтобы проголосовать"{% endif %}>&#9660;</button>
             </div>
         </div>
         <div class="flex-grow-1">
@@ -21,16 +21,17 @@
         </div>
     </div>
 </div>
+
 <h2 class="h6 mb-3">{{ question.answers_count }} Answers</h2>
 {% for answer in answers %}
-<div class="answer-card {% if answer.is_correct %}answer-card--correct{% endif %}">
+<div id="answer-{{ answer.pk }}" class="answer-card {% if answer.is_correct %}answer-card--correct{% endif %}">
     <div class="d-flex gap-3">
         <div class="d-flex flex-column align-items-center gap-2 flex-shrink-0">
             <div class="avatar avatar--lg">{{ answer.author.username|truncatechars:2 }}</div>
             <div class="vote-widget">
-                <button class="vote-widget__btn">&#9650;</button>
+                <button class="vote-widget__btn" {% if not user.is_authenticated %}disabled title="Войдите, чтобы проголосовать"{% endif %}>&#9650;</button>
                 <span class="vote-widget__count">{{ answer.likes_count }}</span>
-                <button class="vote-widget__btn">&#9660;</button>
+                <button class="vote-widget__btn" {% if not user.is_authenticated %}disabled title="Войдите, чтобы проголосовать"{% endif %}>&#9660;</button>
             </div>
         </div>
         <div class="flex-grow-1">
@@ -42,11 +43,24 @@
         </div>
     </div>
 </div>
-{% empty %}<p class="text-muted">Пока нет ни одного ответа к этому вопросу.</p>{% endfor %}
+{% empty %}
+<p class="text-muted">Пока нет ни одного ответа к этому вопросу.</p>
+{% endfor %}
 {% include 'includes/pagination.html' %}
+
 <h3 class="h6 mb-3 mt-4">Your Answer</h3>
-<form method="post">{% csrf_token %}
-    <div class="mb-3"><textarea class="form-control" rows="5" name="text" placeholder="Write your answer..."></textarea></div>
-    <button type="submit" class="btn btn-sm btn-ask">Submit</button>
+{% if user.is_authenticated %}
+<form method="post">
+    {% csrf_token %}
+    {% if form.text.errors %}
+        <div class="invalid-feedback d-block mb-2">{{ form.text.errors|join:", " }}</div>
+    {% endif %}
+    {{ form.text }}
+    <button type="submit" class="btn btn-sm btn-ask mt-2">Submit</button>
 </form>
+{% else %}
+<textarea class="form-control mb-2" rows="5" disabled placeholder="Войдите, чтобы оставить ответ..."></textarea>
+<button type="button" class="btn btn-sm btn-ask" disabled title="Войдите, чтобы оставить ответ">Submit</button>
+<p class="text-muted mt-2" style="font-size:13px;"><a href="{% url 'login' %}?next={{ request.path }}">Войдите</a>, чтобы оставить ответ.</p>
+{% endif %}
 {% endblock %}
